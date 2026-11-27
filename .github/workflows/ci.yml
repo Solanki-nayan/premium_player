@@ -16,7 +16,7 @@ jobs:
           cache: true
           # Pin an exact version once recorded in docs/PHASE1_REPORT.md:
           # flutter-version: "x.y.z"
-      - run: tool/bootstrap.sh
+      - run: bash tool/bootstrap.sh
       - run: flutter analyze
       - run: flutter test
       - run: cd packages/audio_engine && flutter test
@@ -33,13 +33,13 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: tool/bootstrap.sh
+      - run: bash tool/bootstrap.sh
       - name: Source manifest check
-        run: tool/check_no_internet.sh --source
+        run: bash tool/check_no_internet.sh --source
       - name: Build release APK
         run: flutter build apk --release
       - name: Merged release manifest check
-        run: tool/check_no_internet.sh
+        run: bash tool/check_no_internet.sh
 
   ios-build:
     runs-on: macos-latest
@@ -49,5 +49,5 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: tool/bootstrap.sh
+      - run: bash tool/bootstrap.sh
       - run: flutter build ios --release --no-codesign
