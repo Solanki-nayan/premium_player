@@ -1,0 +1,36 @@
+name: premium_player
+description: Premium offline music player (Android + iOS). Native-owned playback with a shared C++ DSP core.
+publish_to: none
+version: 0.1.0+1
+
+# Flutter/Dart constraints are intentionally loose until Phase 1 bootstrap.
+# After running tool/bootstrap.sh: record `flutter --version` in docs/PHASE1_REPORT.md,
+# commit pubspec.lock, then replace `any` below with caret ranges from the lock file.
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  audio_engine:
+    path: packages/audio_engine
+  flutter_riverpod: any
+  go_router: any
+  drift: any
+  drift_flutter: any
+  shared_preferences: any
+  path_provider: any
+  permission_handler: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: any
+  mocktail: any
+  drift_dev: any
+  build_runner: any
+
+flutter:
+  uses-material-design: true
