@@ -9,7 +9,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-FORBIDDEN='android.permission.INTERNET'
+# Match only a real permission entry (android:name="..."), never comments
+# that merely mention the permission.
+FORBIDDEN='android:name="android.permission.INTERNET"'
 fail=0
 
 main_manifest="android/app/src/main/AndroidManifest.xml"
