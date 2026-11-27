@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_ANDROID = 26
+COMPILE_SDK = 37  # newest androidx/plugins require it; does not affect which devices can install
 MIN_IOS = "15.0"
 
 
@@ -30,6 +31,10 @@ def patch_gradle() -> None:
         if new == s and f"{MIN_ANDROID}" not in s:
             print(f"WARNING: could not set minSdk in {p}; set it to {MIN_ANDROID} by hand",
                   file=sys.stderr)
+        new = re.sub(r"compileSdk(Version)?\s*=?\s*flutter\.compileSdkVersion",
+                     lambda m: f"compileSdk = {COMPILE_SDK}"
+                     if name.endswith(".kts") else f"compileSdkVersion {COMPILE_SDK}",
+                     new)
         p.write_text(new)
         print(f"patched {p.relative_to(ROOT)}")
     if not found:
