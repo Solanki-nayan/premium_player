@@ -1,0 +1,19 @@
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Pods/
+*.g.dart.bak
+android/local.properties
+android/.gradle/
+android/key.properties
+*.jks
+*.keystore
+ios/Flutter/ephemeral/
+# Generated code is committed for reproducible CI; remove these lines to regenerate in CI instead.
+# lib/**/*.g.dart
