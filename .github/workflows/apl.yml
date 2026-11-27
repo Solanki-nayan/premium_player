@@ -1,0 +1,30 @@
+name: build-apk
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Bootstrap (generates android/ and ios/, codegen)
+        run: bash tool/bootstrap.sh
+      - name: Build release APK
+        run: flutter build apk --release
+      - name: Check no INTERNET permission
+        run: bash tool/check_no_internet.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: premium-player-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
